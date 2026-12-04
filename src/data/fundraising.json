@@ -1,13 +1,13 @@
 {
   "_comment": "'raised' en 'lastUpdated' worden automatisch bijgewerkt door scripts/sync-fundraising.mjs vanaf de KOTK-pagina. 'goal' is een handmatige fallbackwaarde. Toon nooit een verzonnen bedrag.",
-  "raised": 4662.5,
+  "raised": 4715,
   "goal": 5500,
   "stretchGoal": 10000,
-  "lastUpdated": "2026-12-03",
+  "lastUpdated": "2026-12-04",
   "showProgress": true,
-  "fetchedAt": "2026-12-03T04:39:13.371Z",
+  "fetchedAt": "2026-12-04T05:45:35.447Z",
   "status": "ok",
-  "sourceText": "€ 4.662,50",
+  "sourceText": "€ 4.715,00",
   "sourceUrl": "https://www.komoptegenkanker.be/de-1000km/steun-een-team/15134507-d200-4e8b-b701-48deba8ba3fe",
   "donationUrl": "https://www.komoptegenkanker.be/de-1000km/steun-een-team/15134507-d200-4e8b-b701-48deba8ba3fe"
 }
