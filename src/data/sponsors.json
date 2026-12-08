@@ -46,5 +46,10 @@
     "logo": "/images/sponsors/lamour-des-jumelles.webp",
     "website": "https://www.lamour-des-jumelles.be",
     "level": "projectsponsor"
+  },
+  {
+    "name": "Pluimvee Schouppe",
+    "logo": "/images/sponsors/pluimvee-schouppe.webp",
+    "level": "lokale-partner"
   }
 ]
