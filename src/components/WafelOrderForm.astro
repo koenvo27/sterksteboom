@@ -221,12 +221,12 @@ const script = `
           opmerking: document.getElementById("opmerking").value,
         };
         try {
-          const resp = await jsonpVerzend(CFG.sheetEndpoint, params, 10000);
+          const resp = await jsonpVerzend(CFG.sheetEndpoint, params, 20000);
           sheetOk = !!(resp && resp.ok);
           if (!sheetOk) sheetFout = "Google meldde een fout" + (resp && resp.error ? ": " + resp.error : "");
         } catch (e) {
           sheetFout = e && e.message === "timeout"
-            ? "geen antwoord van Google binnen 10 seconden"
+            ? "geen antwoord van Google binnen 20 seconden"
             : "verzoek naar Google geblokkeerd of mislukt (adblocker, privacyinstelling of netwerk)";
         }
       } else {
@@ -246,7 +246,9 @@ const script = `
           data.set("sheet_fout", sheetFout);
           data.set("browser", String(navigator.userAgent || "").slice(0, 220));
         }
-        try { await fetch(CFG.mailEndpoint, { method: "POST", mode: "no-cors", body: data, keepalive: true }); }
+        // Niet afwachten: de bezoeker hoeft niet te wachten tot FormSubmit klaar is.
+        // keepalive zorgt dat het verzoek ook doorgaat als de pagina wordt gesloten.
+        try { fetch(CFG.mailEndpoint, { method: "POST", mode: "no-cors", body: data, keepalive: true }).catch(function () {}); }
         catch (mailErr) { /* mail onbereikbaar: de Sheet is dan leidend */ }
       } else if (!CFG.sheetEndpoint) {
         return; // geen enkel endpoint ingesteld: laat de gewone POST lopen
