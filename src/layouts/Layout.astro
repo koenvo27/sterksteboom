@@ -47,6 +47,11 @@ const { title, description, image, type, noindex } = Astro.props;
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#1c211f" />
+    <!-- De site is bewust enkel licht ontworpen (logo's van sponsors hebben een
+         lichte achtergrond nodig). Zo vragen we browsers en extensies om de
+         pagina niet automatisch donker te maken. -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="darkreader-lock" />
     <meta name="generator" content={Astro.generator} />
     <SEO title={title} description={description} image={image} type={type} noindex={noindex} />
   </head>
