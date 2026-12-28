@@ -50,23 +50,21 @@ const milestoneMarkerPct = ambition > 0 ? Math.min(100, Math.round((goal / ambit
     <!-- Jaarring-voortgangscirkel: hetzelfde motief als de hero, nu als data -->
     <div class="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto">
       <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#e9dfc7" stroke-width="14" />
+        <!-- Twee jaarringen: buiten = ambitie, binnen = startdoel -->
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#e9dfc7" stroke-width="12" />
+        <circle cx="100" cy="100" r="72" fill="none" stroke="#e9dfc7" stroke-width="8" />
         {showProgress && (
-          <circle
-            cx="100"
-            cy="100"
-            r="88"
-            fill="none"
-            stroke="#e0a52e"
-            stroke-width="14"
-            stroke-linecap="round"
-            stroke-dasharray={`${(milestonePct / 100) * 2 * Math.PI * 88} ${2 * Math.PI * 88}`}
-          />
+          <>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#e0a52e" stroke-width="12" stroke-linecap="round"
+              stroke-dasharray={`${(ambitionPct / 100) * 2 * Math.PI * 90} ${2 * Math.PI * 90}`} />
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#5b7a63" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray={`${(milestonePct / 100) * 2 * Math.PI * 72} ${2 * Math.PI * 72}`} />
+          </>
         )}
       </svg>
       <div class="absolute inset-0 flex flex-col items-center justify-center">
-        <span class="font-display text-3xl font-semibold text-antraciet-900">{milestonePct}%</span>
-        <span class="text-xs text-antraciet-700">van het startdoel</span>
+        <span class="font-display text-3xl font-semibold text-antraciet-900">{ambitionPct}%</span>
+        <span class="text-xs text-antraciet-700">van onze ambitie</span>
       </div>
     </div>
 
@@ -88,7 +86,7 @@ const milestoneMarkerPct = ambition > 0 ? Math.min(100, Math.round((goal / ambit
             Het bedrag dat nodig is om deel te nemen aan De 1000 km.
           </dd>
         </div>
-        <div class="rounded-lg border border-goud-200 bg-goud-50 p-4">
+        <div class="rounded-lg border border-goud-300 bg-goud-50 p-4">
           <dt class="text-xs font-semibold uppercase tracking-wide text-goud-700">Onze ambitie</dt>
           <dd class="mt-1 font-display text-2xl font-semibold text-antraciet-900">{eur.format(ambition)}</dd>
           <dd class="mt-1 text-sm text-antraciet-700">
