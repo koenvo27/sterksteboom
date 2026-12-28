@@ -70,5 +70,10 @@
     "logo": "/images/sponsors/nijkenhof.webp",
     "website": "https://www.nijkenhof.be",
     "level": "hoofdsponsor"
+  },
+  {
+    "name": "Actifun",
+    "logo": "/images/sponsors/actifun.webp",
+    "level": "hoofdsponsor"
   }
 ]
